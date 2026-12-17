@@ -1,108 +1,208 @@
-<!--
-██╗  ██╗███████╗██╗     ██╗      ██████╗     ██╗    ██╗ ██████╗ ██████╗ ██╗     ██████╗
-██║  ██║██╔════╝██║     ██║     ██╔═══██╗    ██║    ██║██╔═══██╗██╔══██╗██║     ██╔══██╗
-███████║█████╗  ██║     ██║     ██║   ██║    ██║ █╗ ██║██║   ██║██████╔╝██║     ██║  ██║
-██╔══██║██╔══╝  ██║     ██║     ██║   ██║    ██║███╗██║██║   ██║██╔══██╗██║     ██║  ██║
-██║  ██║███████╗███████╗███████╗╚██████╔╝    ╚███╔███╔╝╚██████╔╝██║  ██║███████╗██████╔╝
-╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝ ╚═════╝      ╚══╝╚══╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═════╝
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raj Das | Software Engineer, AI</title>
+<meta name="description" content="Raj Das, Software Engineer III – AI at Carelon Global Solutions in Bengaluru. Generative AI, RAG and multi-agent LLM systems.">
+<meta name="theme-color" content="#15171c">
+<meta property="og:title" content="Raj Das">
+<meta property="og:description" content="Software Engineer III – AI at Carelon Global Solutions. Generative AI, RAG and multi-agent LLM systems.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='13' font-family='monospace' fill='%23e3b15c'%3E%26gt;_%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --bg:#15171c; --fg:#d3d7de; --dim:#8b93a3; --line:#2c313b; --accent:#e3b15c; --link:#7cc0d1; --ok:#9fcf8a; }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; color: var(--fg); font: 16px/1.6 ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+  ::selection { background: var(--accent); color: var(--bg); }
 
-Greetings !
+  #term { max-width: 82ch; margin: 0 auto; padding: 28px 18px 72px; }
+  header { margin-bottom: 1.6em; padding-bottom: 1em; border-bottom: 1px dashed var(--line); }
+  h1 { margin: 0 0 .15em; font-size: 1.75rem; line-height: 1.2; color: var(--accent); }
+  header p { margin: 0 0 .3em; }
+  .dim { color: var(--dim); }
 
-if (employer) {
-  yes, I'm always looking for great opportunities;
+  a { color: var(--link); text-underline-offset: 3px; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  .cmd { color: var(--accent); text-decoration: underline dotted; text-underline-offset: 3px; }
+  .chip { border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; margin: 0 6px 8px 0; }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  #out { overflow-wrap: anywhere; }
+  .res { margin: 0 0 1.6em; }
+  .echo { margin-bottom: .6em; scroll-margin-top: 12px; }
+  .ps1 { color: var(--ok); white-space: nowrap; }
+  .res p { margin: 0 0 .75em; }
+  .entry { margin: 0 0 1.1em; }
+  .li { position: relative; padding-left: 2ch; margin-top: .25em; }
+  .li::before { content: "-"; position: absolute; left: 0; color: var(--dim); }
+  .row { display: flex; gap: 1ch; }
+  .k { flex: 0 0 14ch; color: var(--dim); }
+
+  #form { display: flex; gap: 1ch; align-items: baseline; margin: 0 0 20px; }
+  #in { flex: 1; min-width: 0; font: inherit; color: var(--fg); background: none; border: 0; outline: 0; padding: 0; caret-color: var(--accent); caret-shape: block; }
+
+  @media (max-width: 520px) { .row { display: block; } }
+</style>
+</head>
+<body>
+<main id="term">
+  <!-- When your role changes, update the line under the name below as well as the DATA block in the script. -->
+  <header>
+    <h1>Raj Das</h1>
+    <p>Software Engineer III – AI at Carelon Global Solutions, Bengaluru.</p>
+    <p class="dim">Type <button class="cmd" data-cmd="help">help</button> for commands, or tap one at the bottom. Tab completes, ↑ recalls.</p>
+    <noscript><p>This site is a terminal and needs JavaScript. Email: <a href="mailto:rajdas.2001@gmail.com">rajdas.2001@gmail.com</a>, <a href="https://github.com/rajdas2001">GitHub</a>, <a href="https://www.linkedin.com/in/rajdas293">LinkedIn</a>.</p></noscript>
+  </header>
+
+  <div id="out" role="log"></div>
+
+  <form id="form" autocomplete="off">
+    <label for="in" class="ps1">raj@portfolio:~$</label>
+    <input id="in" aria-label="Command" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+  </form>
+
+  <nav id="chips" aria-label="Commands"></nav>
+</main>
+
+<script>
+(() => {
+/* ===== DATA: edit this block to update the site ===== */
+const ME = {
+  email: 'rajdas.2001@gmail.com',
+  github: 'https://github.com/rajdas2001',
+  linkedin: 'https://www.linkedin.com/in/rajdas293',
+  resume: 'Raj_Das_Resume.pdf', // put the PDF next to this file
+  photo: 'photo.jpg', // put the image next to this file
+};
+
+const ABOUT = [
+  'I’m a Gen AI engineer at Carelon Global Solutions in Bengaluru. I build multi-agent LLM copilots, RAG over heterogeneous knowledge bases, and conversational analytics. I code in Python and SQL.',
+  'My interests: Generative AI, NLP, Deep Learning, Machine Learning and Data Science.',
+  'Before Carelon I was a Generative AI Analyst at Accenture Strategy & Consulting and a Data Scientist at Wipro. I have a B.Tech in Metallurgical and Materials Engineering from VSSUT, Burla.',
+  'Outside work: travel, quizzing, cricket, F1, and binge-watching movies and TV. Type hobbies for more.',
+];
+
+const JOBS = [
+  { role: 'Software Engineer III – AI', org: 'Carelon Global Solutions', when: 'Sept 2026 – Present', where: 'Bengaluru, India', points: [] },
+  { role: 'Generative AI Analyst', org: 'Accenture Strategy & Consulting', when: 'Dec 2024 – Sept 2026', where: 'Bengaluru, India', points: [
+    'Architected and deployed a multi-agent, tool-using LLM copilot integrating RAG (200+ documents across heterogeneous knowledge bases) and structured data (Amazon Redshift), enabling analytical and operational queries for 600+ users, improving resolution time by 40%.',
+    'Implemented dynamic query routing across RAG, SQL, and validation workflows, achieving 85%+ accuracy and reducing manual verification effort by 70%.',
+    'Built a scalable LLM-powered conversational analytics platform analyzing 50,000+ interactions/month, increasing audit coverage by 25x and reducing manual effort by 60%.',
+    'Deployed GenAI-based voice and chat automation systems, automating 65% of support queries and reducing response time by 35%, freeing 30% of operational bandwidth.',
+  ] },
+  { role: 'Data Scientist', org: 'Wipro', when: 'Mar 2023 – Dec 2024', where: 'Bengaluru, India', points: [
+    'Developed an NLP-powered chatbot using Nuance Mix and Microsoft Azure for an insurance company to help users with their queries, change policy details, initiate claims, and provide general support.',
+    'Worked in cross-functional teams, overseeing prototype to production, and communicating results with stakeholders.',
+    'Developed a sentiment analysis model using Transformers architecture to analyze customer feedback on products, resulting in a 20% improvement in customer satisfaction score.',
+  ] },
+];
+
+const SKILLS = {
+  'Data': 'Python, SQL, Data Science, Data Cleaning, EDA, Data Visualization, Microsoft Power BI, Microsoft Excel',
+  'AI / ML': 'Machine Learning, Deep Learning, Generative AI, Large Language Models, MCP',
+  'Cloud & tools': 'AWS, Git and GitHub',
+};
+
+const HOBBIES = {
+  'Travel': 'Exploring new places and new experiences.',
+  'Quizzing': 'Trivia across history, geopolitics, tech and AI.',
+  'Cricket': 'Love the game.',
+  'F1': 'Formula 1 fan.',
+  'Movies & TV': 'Movies and shows, binge-watching included.',
+};
+
+const EDU = { degree: 'B.Tech, Metallurgical and Materials Engineering (MME)', school: 'VSSUT, Burla', when: '2018 – 2022', cgpa: '8.18' };
+const COURSES = ['Introduction to Statistics', 'Machine Learning Specialization', 'Deep Learning Specialization', 'Natural Language Processing', 'LLMs and Generative AI', 'Introduction to Git and GitHub'];
+const CERTS = ['AWS Certified Cloud Practitioner', 'Salesforce Certified AI Associate'];
+const AWARDS = ['Core Value Champion x 4, Accenture SnC 2025-26', 'Habit Flagbearer x 1, Wipro 2024'];
+/* ===== END DATA ===== */
+
+const PS1 = 'raj@portfolio:~$';
+const $ = s => document.querySelector(s);
+const out = $('#out'), input = $('#in');
+const canHover = matchMedia('(hover: hover)').matches;
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const link = (href, text) => `<a href="${esc(href)}"${href.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${esc(text || href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>`;
+const li = items => items.map(t => `<div class="li">${esc(t)}</div>`).join('');
+const row = (k, v) => `<div class="row"><span class="k">${k}</span><span>${v}</span></div>`;
+
+const COMMANDS = {
+  help: ['list commands', () => '<p>Commands:</p>' + Object.entries(COMMANDS).map(([n, [d]]) =>
+    row(`<button class="cmd" data-cmd="${n}">${n}</button>`, `<span class="dim">${esc(d)}</span>`)).join('')],
+  about: ['who I am', () => ABOUT.map(p => `<p>${esc(p)}</p>`).join('')],
+  experience: ['where I’ve worked', () => JOBS.map(j =>
+    `<div class="entry"><div><b>${esc(j.role)}</b></div><div>${esc(j.org)}</div><div class="dim">${esc(j.when)}, ${esc(j.where)}</div>${li(j.points)}</div>`).join('')],
+  projects: ['my work on GitHub', () => `<div>Projects live on GitHub: ${link(ME.github)}</div>`],
+  skills: ['tools and topics', () => Object.entries(SKILLS).map(([k, v]) => row(esc(k), esc(v))).join('')],
+  education: ['degree and coursework', () =>
+    `<div class="entry"><div><b>${esc(EDU.degree)}</b></div><div>${esc(EDU.school)}</div><div class="dim">${esc(EDU.when)}, CGPA ${esc(EDU.cgpa)}</div></div>` +
+    row('Coursework', esc(COURSES.join(', ')))],
+  certs: ['certifications', () => li(CERTS)],
+  awards: ['recognition', () => li(AWARDS)],
+  hobbies: ['what I do for fun', () => Object.entries(HOBBIES).map(([k, v]) => row(esc(k), esc(v))).join('')],
+  contact: ['email and links', () =>
+    row('Email', link('mailto:' + ME.email, ME.email)) + row('GitHub', link(ME.github)) + row('LinkedIn', link(ME.linkedin))],
+  resume: ['download the PDF', () => `<div>${link(ME.resume, 'Download my resume (PDF)')}</div>`],
+  photo: ['see what I look like', () => `<div>${link(ME.photo, 'View my photo')}</div>`],
+  clear: ['clear the screen'],
+};
+const ALIAS = { ls: 'help', '?': 'help', whoami: 'about', exp: 'experience', cert: 'certs', certifications: 'certs', cv: 'resume', cls: 'clear' };
+
+function run(raw, user) {
+  const word = raw.trim().toLowerCase().split(/\s+/)[0] || '';
+  const name = Object.hasOwn(ALIAS, word) ? ALIAS[word] : word;
+  if (name === 'clear') { out.innerHTML = ''; return; }
+  const known = Object.hasOwn(COMMANDS, name);
+  const body = !word ? '' : known ? COMMANDS[name][1]()
+    : `<div>command not found: ${esc(word)}. Type <button class="cmd" data-cmd="help">help</button> to see what’s available.</div>`;
+  const res = document.createElement('div');
+  res.className = 'res';
+  res.innerHTML = `<div class="echo"><span class="ps1">${PS1}</span> ${esc(raw.trim())}</div>${body}`;
+  out.append(res);
+  if (user) {
+    res.firstChild.scrollIntoView({ block: 'start' });
+    if (known) { try { history.replaceState(null, '', '#' + name); } catch (e) {} }
+  }
 }
-else if (want a website) {
-  ping me ! lets discuss how will I help you;
-}
-else if (geek) {
-  hi, I love to be friends with like minded people.
-  Message me, maybe we could help each other.
-}
-else {
-  goto: rajdas.2001@gmail.com
-}
-________________________________________________________________________________________
 
-When I wrote this code, only God and I understood what I was doing
-Now, God only knows
+$('#chips').innerHTML = Object.keys(COMMANDS).map(n => `<button class="chip" data-cmd="${n}">${n}</button>`).join('');
 
-If you don't like anything on this website, bite me !
-________________________________________________________________________________________
+const hist = [];
+let pos = 0;
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = input.value;
+  input.value = '';
+  if (v.trim()) hist.push(v.trim());
+  pos = hist.length;
+  run(v, true);
+});
 
-No copyright issues.
-Feel free to copy anything and everything from this website.
-If you need any help, ping me !
-________________________________________________________________________________________
+input.addEventListener('keydown', e => {
+  if (e.key === 'ArrowUp' && hist.length) { e.preventDefault(); pos = Math.max(0, pos - 1); input.value = hist[pos]; }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); pos = Math.min(hist.length, pos + 1); input.value = hist[pos] || ''; }
+  else if (e.key === 'Tab') {
+    e.preventDefault();
+    const v = input.value.trim().toLowerCase();
+    const m = Object.keys(COMMANDS).filter(n => v && n.startsWith(v));
+    if (m.length === 1) input.value = m[0];
+  }
+  else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); out.innerHTML = ''; }
+});
 
-Cheers,
-Raj Das
-________________________________________________________________________________________
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-cmd]');
+  if (b) { run(b.dataset.cmd, true); if (canHover) input.focus({ preventScroll: true }); return; }
+  if (canHover && !e.target.closest('a,button') && !getSelection().toString()) input.focus({ preventScroll: true });
+});
 
-I sincerely admit ! Not everything thing you saw on the website was developed by me from
-scratch, most of it is my original creation otherwise some of the elements are inspired
-or reproduced from the open source public code and templates of Colorlib.
-
-SSSssshhhhh!! The code starts below -->
-
-
-<!DOCTYPE HTML>
-<!--
-	Massively by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Raj Das</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="fp-assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="fp-assets/css/noscript.css" /></noscript>
-        <link rel="icon" type="image/x-icon" href="images/raj_l.jpeg">
-        <meta property="og:image" content="assets/img/raj_l.jpeg">
-        <meta name="author" content="Raj Das">
-        <meta name="keywords" content="Raj Das, raj das, raj, das, portfolio, raj portfolio, rajdas portfolio,raj das portfolio, Raj Das Portfolio, das portfolio, github portflio, raj das github portfolio,rajdas githubio">
-        <meta name="description" content="
-Love reading books, writing poetry, watching movies, playing video games and coding.
-In a nutshell, I am a dork; Funny and stupid.">
-
-	</head>
-	<body class="is-preload">
-
-		<!-- Wrapper -->
-			<div id="wrapper" class="fade-in">
-
-				<!-- Intro -->
-					<div id="intro">
-						<h2>Hi there!<br /> </h2>
-						<h1>This is Raj. </h1>
-						
-                        <!--<p>Welcome to my world.</p>
--->
-                        
-						
-							<a href="main.html" class="button icon solid solo fa-arrow-right scrolly">Continue</a>
-						
-					</div>
-
-				<!-- Header -->
-					<header id="header">
-						<a href="index.html" class="logo">Raj Das</a>
-					</header>
-
-				
-				
-
-			</div>
-
-		<!-- Scripts -->
-			<script src="fp-assets/js/jquery.min.js"></script>
-			<script src="fp-assets/js/jquery.scrollex.min.js"></script>
-			<script src="fp-assets/js/jquery.scrolly.min.js"></script>
-			<script src="fp-assets/js/browser.min.js"></script>
-			<script src="fp-assets/js/breakpoints.min.js"></script>
-			<script src="fp-assets/js/util.js"></script>
-			<script src="fp-assets/js/main.js"></script>
-
-	</body>
+const start = location.hash.slice(1).toLowerCase();
+run(Object.hasOwn(COMMANDS, start) && start !== 'clear' ? start : 'about', false);
+if (canHover) input.focus({ preventScroll: true });
+})();
+</script>
+</body>
 </html>
